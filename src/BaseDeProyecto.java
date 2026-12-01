@@ -16,17 +16,19 @@ public class BaseDeProyecto {
             "¿Cómo es posible que se haya cerrado sola la puerta?";
     // El mapa de habitaciones.
     // TODO: (Skin) ¡Rellenad esto con vuestras descripciones!
-    private static String[] habitaciones = {"El Pasadizo:  Estás en una habitación que tienes que atravesar con cuidado. Debes pisar las baldosas correctas para evitar las trampas. " +
-            "Si alguna trampa es activada deberás acostarte en el suelo rapidamente para evitarla. Deberás volver a intentarlo ",  // Posición 0
+    private static String[] habitaciones = {
 
+            //habitación0
+            "El Pasadizo:  Estás en una habitación que tienes que atravesar con cuidado. Debes pisar las baldosas correctas para evitar las trampas. " +
+            "Si alguna trampa es activada deberás acostarte en el suelo rapidamente para evitarla. Deberás volver a intentarlo ",
 
+            //habitación1
             "La bendición del faraón: Te encuentras en la habitaciñon del faraón. EL faraón posee un bastón de 4 símbolos, cuyo extremo puede girarse." +
-                    "Los símbolos son El Escarabajo, El Ojo de Horus,El Sol y El halcón.Los símbolos deben colocarse siguiendo el orden correcto que indica la luz del sol proyectada en el suelo", // Posición 1
-
+                    "Los símbolos son El Escarabajo, El Ojo de Horus,El Sol y El halcón.Los símbolos deben colocarse siguiendo el orden correcto que indica la luz del sol proyectada en el suelo",
+            //habibtación2
             "La cámara de la avaricia: El faraón te plantea una tú ultima prueba . El jugador llega a una cámara llena de oro, joyas y riquezas. En el centro encuentra una balanza de la codicia." +
-                    " puedes coger todos los tesoros que quieras, pero únicamente podrás salir si depositas un solo tesoro en la balanza."}; // Posición 2
+                    " puedes coger todos los tesoros que quieras, pero únicamente podrás salir si depositas un solo tesoro en la balanza."};
 
-    // Borra las habitaciones y escribe las tuyas
 
 
     // Los objetos que hay en cada habitación.
@@ -62,6 +64,7 @@ public class BaseDeProyecto {
         System.out.println(descripcionJuego);
         // TODO 1b: Muestra la descripción de la primera habitación
         // Pista: System.out.println(habitaciones[...]);
+        System.out.println(habitaciones[habitacionActual]);
 
 
         // TODO 2: Iniciar el bucle principal del juego (game loop)
