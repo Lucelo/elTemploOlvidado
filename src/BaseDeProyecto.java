@@ -11,7 +11,7 @@ public class BaseDeProyecto {
     // --- NÚCLEO: Definición de Datos (FASE 1) ---
     // Esta parte os la damos HECHA. Es el "contrato" del núcleo.
 
-    private static String descripciónJuego = "Te encuentras dentro de un templo en las catacumbas del antiguo Egipto. Eres investigador de reliquias preciosas antiguas y accediste al templo con la idea de buscar nuevos tesoros. " +
+    private static String descripcionJuego = "Te encuentras dentro de un templo en las catacumbas del antiguo Egipto. Eres investigador de reliquias preciosas antiguas y accediste al templo con la idea de buscar nuevos tesoros. " +
             "Pero algo pasó. Tras entrar al templo escuchaste como la puerta de piedra se cerraba. Ahora te encuentras encerrado en un templo incomunicado y sin salida , la única manera es avanzar y tratar de buscar otra salida." +
             "¿Cómo es posible que se haya cerrado sola la puerta?";
     // El mapa de habitaciones.
@@ -27,51 +27,49 @@ public class BaseDeProyecto {
                     " puedes coger todos los tesoros que quieras, pero únicamente podrás salir si depositas un solo tesoro en la balanza."}; // Posición 2
 
     // Borra las habitaciones y escribe las tuyas
-}
-
-;
-
-// Los objetos que hay en cada habitación.
-// TODO: (Skin) Rellenad esto con vuestros objetos
-private static String[][] objetosMapa = {
-        {null, null},           // Objetos en Habitación 0
-        {null, "llave"},           // Objetos en Habitación 1
-        {"tesoro", null},      // Objetos en Habitación 2
-};
-
-// El inventario del jugador. Tamaño fijo.
-private static String[] inventario = new String[5];
 
 
-// Variable que guarda la posición actual del jugador
-private static int habitacionActual = 0; // Empezamos en la primera habitación
+    // Los objetos que hay en cada habitación.
+    // TODO: (Skin) Rellenad esto con vuestros objetos
+    private static String[][] objetosMapa = {
+            {null, null},           // Objetos en Habitación 0
+            {null, "llave"},           // Objetos en Habitación 1
+            {"tesoro", null},      // Objetos en Habitación 2
+    };
+
+    // El inventario del jugador. Tamaño fijo.
+    private static String[] inventario = new String[5];
+
+
+    // Variable que guarda la posición actual del jugador
+    private static int habitacionActual = 0; // Empezamos en la primera habitación
 
 // --- FIN DE LA DEFINICIÓN DE DATOS ---
 
 
-public static void main(String[] args) {
-    // Puedes utilizar la clase MiEntradaSalida, que viviría en el paquete io
-    Scanner scanner = new Scanner(System.in);
-    boolean jugando = true;
+    public static void main(String[] args) {
+        // Puedes utilizar la clase MiEntradaSalida, que viviría en el paquete io
+        Scanner scanner = new Scanner(System.in);
+        boolean jugando = true;
 
-    inventario[1] = "llave";
-    inventario[2] = "tesoro";
+        inventario[1] = "llave";
+        inventario[2] = "tesoro";
 
-    System.out.println("¡Bienvenido a 'TU PROPIA AVENTURA'!");
-    System.out.println("------------------------------------------");
+        System.out.println("¡Bienvenido a 'TU PROPIA AVENTURA'!");
+        System.out.println("------------------------------------------");
 
-    // TODO 1a: Muestra la descripción general del juego
+        // TODO 1a: Muestra la descripción general del juego
+        System.out.println(descripcionJuego);
+        // TODO 1b: Muestra la descripción de la primera habitación
+        // Pista: System.out.println(habitaciones[...]);
 
-    // TODO 1b: Muestra la descripción de la primera habitación
-    // Pista: System.out.println(habitaciones[...]);
 
+        // TODO 2: Iniciar el bucle principal del juego (game loop)
+        while (jugando) {
 
-    // TODO 2: Iniciar el bucle principal del juego (game loop)
-    while (jugando) {
-
-        // TODO 3: Leer el comando del usuario por teclado
-        System.out.print("\n> ");
-        //String comando = ...;
+            // TODO 3: Leer el comando del usuario por teclado
+            System.out.print("\n> ");
+            //String comando = ...;
 
             /*
             TODO 4: Crear un 'switch' o una estructura 'if-else if'
@@ -81,11 +79,11 @@ public static void main(String[] args) {
              */
 
 
-    }
+        }
 
-    System.out.println("¡Gracias por jugar!");
-    scanner.close();
-}
+        System.out.println("¡Gracias por jugar!");
+        scanner.close();
+    }
 
     /*
     (Opcional - Buenas Prácticas)
@@ -94,4 +92,7 @@ public static void main(String[] args) {
     private static void procesarComandoCoger(String comando) { ... }
     private static void mostrarInfoHabitacion() { ... }
     */
+
+
+}
 
