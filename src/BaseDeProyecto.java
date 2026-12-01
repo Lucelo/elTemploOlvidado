@@ -11,56 +11,67 @@ public class BaseDeProyecto {
     // --- NÚCLEO: Definición de Datos (FASE 1) ---
     // Esta parte os la damos HECHA. Es el "contrato" del núcleo.
 
-    private static String descripcionJuego = "No sabes qué ha pasado. Justo cuando terminabas las clases te quedaste el último como siempre recogiendo tus cosas. " +
-            "Pero algo pasó. Lo último que recuerdas es que sentiste mucho frío y todo se volvió oscuro. Ahora estás en tu clase, pero es de noche y el instituto está cerrado." +
-            "¿Nadie te ha visto? ¿Por qué las limpiadoras no te han despertado?";
-
+    private static String descripciónJuego = "Te encuentras dentro de un templo en las catacumbas del antiguo Egipto. Eres investigador de reliquias preciosas antiguas y accediste al templo con la idea de buscar nuevos tesoros. " +
+            "Pero algo pasó. Tras entrar al templo escuchaste como la puerta de piedra se cerraba. Ahora te encuentras encerrado en un templo incomunicado y sin salida , la única manera es avanzar y tratar de buscar otra salida." +
+            "¿Cómo es posible que se haya cerrado sola la puerta?";
     // El mapa de habitaciones.
     // TODO: (Skin) ¡Rellenad esto con vuestras descripciones!
-    private static String[] habitaciones = {
-            "Estás en tu aula, el aula 103. Hay una puerta a la DERECHA.",  // Posición 0
-            "Estás en el pasillo principal. Hay puertas a la DERECHA y a la IZQUIDA.", // Posición 1
-            "Estás en el aula 105. Hay una puerta a la IZQUIERDA y has visto una 'llave' en una mesa.", // Posición 2
-            // Borra las habitaciones y escribe las tuyas
-    };
-
-    // Los objetos que hay en cada habitación.
-    // TODO: (Skin) Rellenad esto con vuestros objetos
-    private static String[][] objetosMapa = {
-            {null, null},           // Objetos en Habitación 0
-            {null, null},           // Objetos en Habitación 1
-            {"llave", "nota"},      // Objetos en Habitación 2
-    };
-
-    // El inventario del jugador. Tamaño fijo.
-    private static String[] inventario = new String[5];
-
-    // Variable que guarda la posición actual del jugador
-    private static int habitacionActual = 0; // Empezamos en la primera habitación
-
-    // --- FIN DE LA DEFINICIÓN DE DATOS ---
+    private static String[] habitaciones = {"El Pasadizo:  Estás en una habitación que tienes que atravesar con cuidado. Debes pisar las baldosas correctas para evitar las trampas. " +
+            "Si alguna trampa es activada deberás acostarte en el suelo rapidamente para evitarla. Deberás volver a intentarlo ",  // Posición 0
 
 
-    public static void main(String[] args) {
-        // Puedes utilizar la clase MiEntradaSalida, que viviría en el paquete io
-        Scanner scanner = new Scanner(System.in);
-        boolean jugando = true;
+            "La bendición del faraón: Te encuentras en la habitaciñon del faraón. EL faraón posee un bastón de 4 símbolos, cuyo extremo puede girarse." +
+                    "Los símbolos son El Escarabajo, El Ojo de Horus,El Sol y El halcón.Los símbolos deben colocarse siguiendo el orden correcto que indica la luz del sol proyectada en el suelo", // Posición 1
 
-        System.out.println("¡Bienvenido a 'TU PROPIA AVENTURA'!");
-        System.out.println("------------------------------------------");
+            "La cámara de la avaricia: El faraón te plantea una tú ultima prueba . El jugador llega a una cámara llena de oro, joyas y riquezas. En el centro encuentra una balanza de la codicia." +
+                    " puedes coger todos los tesoros que quieras, pero únicamente podrás salir si depositas un solo tesoro en la balanza."}; // Posición 2
 
-        // TODO 1a: Muestra la descripción general del juego
+    // Borra las habitaciones y escribe las tuyas
+}
 
-        // TODO 1b: Muestra la descripción de la primera habitación
-        // Pista: System.out.println(habitaciones[...]);
+;
+
+// Los objetos que hay en cada habitación.
+// TODO: (Skin) Rellenad esto con vuestros objetos
+private static String[][] objetosMapa = {
+        {null, null},           // Objetos en Habitación 0
+        {null, "llave"},           // Objetos en Habitación 1
+        {"tesoro", null},      // Objetos en Habitación 2
+};
+
+// El inventario del jugador. Tamaño fijo.
+private static String[] inventario = new String[5];
 
 
-        // TODO 2: Iniciar el bucle principal del juego (game loop)
-        while (jugando) {
+// Variable que guarda la posición actual del jugador
+private static int habitacionActual = 0; // Empezamos en la primera habitación
 
-            // TODO 3: Leer el comando del usuario por teclado
-            System.out.print("\n> ");
-            //String comando = ...;
+// --- FIN DE LA DEFINICIÓN DE DATOS ---
+
+
+public static void main(String[] args) {
+    // Puedes utilizar la clase MiEntradaSalida, que viviría en el paquete io
+    Scanner scanner = new Scanner(System.in);
+    boolean jugando = true;
+
+    inventario[1] = "llave";
+    inventario[2] = "tesoro";
+
+    System.out.println("¡Bienvenido a 'TU PROPIA AVENTURA'!");
+    System.out.println("------------------------------------------");
+
+    // TODO 1a: Muestra la descripción general del juego
+
+    // TODO 1b: Muestra la descripción de la primera habitación
+    // Pista: System.out.println(habitaciones[...]);
+
+
+    // TODO 2: Iniciar el bucle principal del juego (game loop)
+    while (jugando) {
+
+        // TODO 3: Leer el comando del usuario por teclado
+        System.out.print("\n> ");
+        //String comando = ...;
 
             /*
             TODO 4: Crear un 'switch' o una estructura 'if-else if'
@@ -70,11 +81,11 @@ public class BaseDeProyecto {
              */
 
 
-        }
-
-        System.out.println("¡Gracias por jugar!");
-        scanner.close();
     }
+
+    System.out.println("¡Gracias por jugar!");
+    scanner.close();
+}
 
     /*
     (Opcional - Buenas Prácticas)
@@ -83,4 +94,4 @@ public class BaseDeProyecto {
     private static void procesarComandoCoger(String comando) { ... }
     private static void mostrarInfoHabitacion() { ... }
     */
-}
+
