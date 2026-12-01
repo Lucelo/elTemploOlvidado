@@ -17,6 +17,8 @@ Esta primera versión del proyecto (Misión 1 / UD1-UD3) implementa el "núcleo"
 
 Funcionalidad del Núcleo:
 
+Hola Hola
+
 Bucle de juego principal ( while).
 Mapa de habitaciones (Array habitaciones[]).
 Gestión de inventario (Array inventario[]).
