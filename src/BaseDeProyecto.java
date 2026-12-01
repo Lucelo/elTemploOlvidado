@@ -33,10 +33,14 @@ public class BaseDeProyecto {
 
     // Los objetos que hay en cada habitación.
     // TODO: (Skin) Rellenad esto con vuestros objetos
+    // Objetos del juego
+    private static String llave = "llave";
+    private static String tesoro = "tesoro";
+
     private static String[][] objetosMapa = {
             {null, null},           // Objetos en Habitación 0
-            {null, "llave"},           // Objetos en Habitación 1
-            {"tesoro", null},      // Objetos en Habitación 2
+            {null, llave},           // Objetos en Habitación 1
+            {tesoro, null},      // Objetos en Habitación 2
     };
 
     // El inventario del jugador. Tamaño fijo.
@@ -56,6 +60,7 @@ public class BaseDeProyecto {
 
         inventario[1] = "llave";
         inventario[2] = "tesoro";
+
 
         System.out.println("¡Bienvenido a 'TU PROPIA AVENTURA'!");
         System.out.println("------------------------------------------");
