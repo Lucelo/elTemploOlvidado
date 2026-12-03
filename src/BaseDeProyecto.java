@@ -18,6 +18,7 @@ public class BaseDeProyecto {
     // TODO: (Skin) ¡Rellenad esto con vuestras descripciones!
     private static String[] habitaciones = {
 
+
             //habitación0
             "El Pasadizo:  Estás en una habitación que tienes que atravesar con cuidado. Debes pisar las baldosas correctas para evitar las trampas. " +
                     "Si alguna trampa es activada deberás acostarte en el suelo rapidamente para evitarla. Deberás volver a intentarlo ",
@@ -27,12 +28,15 @@ public class BaseDeProyecto {
                     "Los símbolos son El Escarabajo, El Ojo de Horus,El Sol y El halcón.Los símbolos deben colocarse siguiendo el orden correcto que indica la luz del sol proyectada en el suelo",
             //habibtación2
             "La cámara de la avaricia: El faraón te plantea una tú ultima prueba . El jugador llega a una cámara llena de oro, joyas y riquezas. En el centro encuentra una balanza de la codicia." +
-                    " puedes coger todos los tesoros que quieras, pero únicamente podrás salir si depositas un solo tesoro en la balanza."};
+                    " puedes coger todos los tesoros que quieras, pero únicamente podrás salir si depositas un solo tesoro en la balanza."
+
+    };
+
 
 
     // Los objetos que hay en cada habitación.
-    // TODO: (Skin) Rellenad esto con vuestros objetos
-    // Objetos del juego
+// TODO: (Skin) Rellenad esto con vuestros objetos
+// Objetos del juego
     private static String llave = "llave";
     private static String tesoro = "tesoro";
 
@@ -49,11 +53,17 @@ public class BaseDeProyecto {
     // Variable que guarda la posición actual del jugador
     private static int habitacionActual = 0; // Empezamos en la primera habitación
 
-    // --- FIN DE LA DEFINICIÓN DE DATOS ---
+// --- FIN DE LA DEFINICIÓN DE DATOS ---
 
+    public static void almacenarInventario(String nombreObjetos) {
+        for (int i = 0; i < inventario.length; i++) {
+            String almacenado = inventario[i];
+        }
+        System.out.println("");
+    }
 
     public static void cogerObjetos(String nombreObjetos) {
-        for(int i = 0; i < inventario.length; i++){
+        for (int i = 0; i < inventario.length; i--) {
 
         }
 
@@ -67,6 +77,8 @@ public class BaseDeProyecto {
 
         System.out.println("¡Bienvenido a 'TU PROPIA AVENTURA'!");
         System.out.println("------------------------------------------");
+
+
 
         // TODO 1a: Muestra la descripción general del juego
         System.out.println(descripcionJuego);
