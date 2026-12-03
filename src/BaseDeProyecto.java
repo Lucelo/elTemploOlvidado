@@ -18,9 +18,10 @@ public class BaseDeProyecto {
     // TODO: (Skin) ¡Rellenad esto con vuestras descripciones!
     private static String[] habitaciones = {
 
+
             //habitación0
             "El Pasadizo:  Estás en una habitación que tienes que atravesar con cuidado. Debes pisar las baldosas correctas para evitar las trampas. " +
-            "Si alguna trampa es activada deberás acostarte en el suelo rapidamente para evitarla. Deberás volver a intentarlo ",
+                    "Si alguna trampa es activada deberás acostarte en el suelo rapidamente para evitarla. Deberás volver a intentarlo ",
 
             //habitación1
             "La bendición del faraón: Te encuentras en la habitaciñon del faraón. EL faraón posee un bastón de 4 símbolos, cuyo extremo puede girarse." +
@@ -33,15 +34,15 @@ public class BaseDeProyecto {
 
 
     // Los objetos que hay en cada habitación.
-    // TODO: (Skin) Rellenad esto con vuestros objetos
-    // Objetos del juego
+// TODO: (Skin) Rellenad esto con vuestros objetos
+// Objetos del juego
     private static String llave = "llave";
     private static String tesoro = "tesoro";
 
     private static String[][] objetosMapa = {
-            {null, null},           // Objetos en Habitación 0
-            {null, llave},           // Objetos en Habitación 1
-            {tesoro, null},      // Objetos en Habitación 2
+            {"trampas", null},           // Objetos en Habitación 0
+            {"baston", llave},           // Objetos en Habitación 1
+            {tesoro, "balanza"},      // Objetos en Habitación 2
     };
 
     // El inventario del jugador. Tamaño fijo.
@@ -53,18 +54,30 @@ public class BaseDeProyecto {
 
 // --- FIN DE LA DEFINICIÓN DE DATOS ---
 
+    public static void almacenarInventario(String nombreObjetos) {
+        for (int i = 0; i < inventario.length; i++) {
+            String almacenado = inventario[i];
+        }
+        System.out.println("");
+    }
+
+    public static void cogerObjetos(String nombreObjetos) {
+        for (int i = 0; i < inventario.length; i--) {
+
+        }
+
+    }
 
     public static void main(String[] args) {
         // Puedes utilizar la clase MiEntradaSalida, que viviría en el paquete io
         Scanner scanner = new Scanner(System.in);
         boolean jugando = true;
 
-        inventario[1] = "llave";
-        inventario[2] = "tesoro";
-
 
         System.out.println("¡Bienvenido a 'TU PROPIA AVENTURA'!");
         System.out.println("------------------------------------------");
+
+
 
         // TODO 1a: Muestra la descripción general del juego
         System.out.println(descripcionJuego);
@@ -90,7 +103,7 @@ public class BaseDeProyecto {
              */
 
             switch (comando) {
-                case "ayuda"-> {
+                case "ayuda" -> {
                     System.out.println("Los comandos ejecutables son ");
                     System.out.println("\"mirar\", \"inventario\", \"avanzar\"");
                     System.out.println("\"retroceder\", \"coger [objeto]\" ");
