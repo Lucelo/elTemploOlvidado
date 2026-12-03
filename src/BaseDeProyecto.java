@@ -29,7 +29,6 @@ public class BaseDeProyecto {
             //habibtación2
             "La cámara de la avaricia: El faraón te plantea una tú ultima prueba . El jugador llega a una cámara llena de oro, joyas y riquezas. En el centro encuentra una balanza de la codicia." +
                     " puedes coger todos los tesoros que quieras, pero únicamente podrás salir si depositas un solo tesoro en la balanza."
-
     };
 
 
@@ -106,20 +105,25 @@ public class BaseDeProyecto {
             switch (comando) {
                 case "ayuda" -> {
                     System.out.println("Los comandos ejecutables son ");
-                    System.out.println("\"mirar\", \"inventario\", \"ir derecha\"");
-                    System.out.println("\"ir izquierda\", \"coger [objeto]\" ");
+                    System.out.println("\"mirar\", \"inventario\", \"avanzar\"");
+                    System.out.println("\"retroceder\", \"coger [objeto]\" ");
                 }
-                case "mirar" -> {
+                case "mirar"-> {}
+                case "inventario"-> {}
+                case "avanzar"-> {
+                    if (habitacionActual < habitaciones.length - 1) {
+                        habitacionActual++;
+                    }
+
                 }
-                case "inventario" -> {
+                case "retroceder"-> {
+                    if (habitacionActual > 0) {
+                        habitacionActual--;
+                    }
+
                 }
-                case "ir derecha" -> {
-                }
-                case "ir izquierda" -> {
-                }
-                case "coger" -> {
-                }
-                case "salir" -> {
+                case "coger"-> {}
+                case "salir"-> {
                     jugando = false;
                 }
                 default -> {
