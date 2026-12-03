@@ -32,7 +32,6 @@ public class BaseDeProyecto {
     };
 
 
-
     // Los objetos que hay en cada habitación.
 // TODO: (Skin) Rellenad esto con vuestros objetos
 // Objetos del juego
@@ -78,7 +77,6 @@ public class BaseDeProyecto {
         System.out.println("------------------------------------------");
 
 
-
         // TODO 1a: Muestra la descripción general del juego
         System.out.println(descripcionJuego);
         // TODO 1b: Muestra la descripción de la primera habitación
@@ -106,24 +104,36 @@ public class BaseDeProyecto {
                 case "ayuda" -> {
                     System.out.println("Los comandos ejecutables son ");
                     System.out.println("\"mirar\", \"inventario\", \"avanzar\"");
-                    System.out.println("\"retroceder\", \"coger [objeto]\" ");
+                    System.out.println("\"retroceder\", \"coger [objeto]\", \"salir\" ");
                 }
-                case "mirar"-> {}
-                case "inventario"-> {}
-                case "avanzar"-> {
+                case "mirar" -> {
+
+                    System.out.println(habitaciones[habitacionActual]);
+
+                }
+                case "inventario" -> {
+                }
+                case "avanzar" -> {
                     if (habitacionActual < habitaciones.length - 1) {
                         habitacionActual++;
+                        System.out.println("Avanzas a la siguiente habitacion");
+                    } else {
+                        System.out.println("No se puede avanzar");
                     }
 
                 }
-                case "retroceder"-> {
+                case "retroceder" -> {
                     if (habitacionActual > 0) {
                         habitacionActual--;
+                        System.out.println("Retrocedes a la habitación anterior.");
+                    } else {
+                        System.out.println("No se puede retroceder");
                     }
 
                 }
-                case "coger"-> {}
-                case "salir"-> {
+                case "coger" -> {
+                }
+                case "salir" -> {
                     jugando = false;
                 }
                 default -> {
