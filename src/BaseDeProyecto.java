@@ -53,15 +53,38 @@ public class BaseDeProyecto {
 
 // --- FIN DE LA DEFINICIÓN DE DATOS ---
 
-    public static void almacenarInventario(String nombreObjetos) {
+    public static boolean almacenarInventario(String nombreObjetos) {
+
+
         for (int i = 0; i < inventario.length; i++) {
-            String almacenado = inventario[i];
+            if (inventario[i] == null) {            //Si una de las casillas está vacía
+                inventario[i] = nombreObjetos; //Le asignamos ese nombre en el caso de que haya esoacio en el inventario.
+                return true;
+            }
         }
-        System.out.println("");
+
+        System.out.println("El inventario ya está lleno");
+        return false;
     }
 
     public static void cogerObjetos(String nombreObjetos) {
-        for (int i = 0; i < inventario.length; i--) {
+
+        boolean encontrado = false;
+
+        for (int i = 0; i < objetosMapa[habitacionActual].length; i++) {//Recorremos los objetos en la habitación actual
+            if (nombreObjetos.equals(objetosMapa[habitacionActual][i])) {
+                if (almacenarInventario(nombreObjetos)) {
+                    objetosMapa[habitacionActual][i] = null;
+                    encontrado = true;
+                    break;
+                }
+
+
+            }
+
+        }
+        if (!encontrado) {
+            System.out.println("No se puede coger");
 
         }
 
@@ -112,6 +135,8 @@ public class BaseDeProyecto {
 
                 }
                 case "inventario" -> {
+                    almacenarInventario("llave");
+                    almacenarInventario("tesoro");
                 }
                 case "avanzar" -> {
                     if (habitacionActual < habitaciones.length - 1) {
@@ -132,6 +157,10 @@ public class BaseDeProyecto {
 
                 }
                 case "coger" -> {
+                    System.out.println("¿Qué objeto quieres coger?");
+                    String objetoACoger = scanner.nextLine();
+                    cogerObjetos(objetoACoger);
+                    //cogerObjetos("tesoro");
                 }
                 case "salir" -> {
                     jugando = false;
