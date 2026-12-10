@@ -89,31 +89,32 @@ public class BaseDeProyecto {
         }
 
     }
-        public static void main (String[]args){
-            // Puedes utilizar la clase MiEntradaSalida, que viviría en el paquete io
-            Scanner scanner = new Scanner(System.in);
-            boolean jugando = true;
+
+    public static void main(String[] args) {
+        // Puedes utilizar la clase MiEntradaSalida, que viviría en el paquete io
+        Scanner scanner = new Scanner(System.in);
+        boolean jugando = true;
 
 
-            System.out.println("¡Bienvenido a 'TU PROPIA AVENTURA'!");
-            System.out.println("------------------------------------------");
+        System.out.println("¡Bienvenido a 'TU PROPIA AVENTURA'!");
+        System.out.println("------------------------------------------");
 
 
-            // TODO 1a: Muestra la descripción general del juego
-            System.out.println(descripcionJuego);
-            // TODO 1b: Muestra la descripción de la primera habitación
-            // Pista: System.out.println(habitaciones[...]);
-            System.out.println(habitaciones[habitacionActual]);
+        // TODO 1a: Muestra la descripción general del juego
+        System.out.println(descripcionJuego);
+        // TODO 1b: Muestra la descripción de la primera habitación
+        // Pista: System.out.println(habitaciones[...]);
+        System.out.println(habitaciones[habitacionActual]);
 
 
-            // TODO 2: Iniciar el bucle principal del juego (game loop)
-            while (jugando) {
+        // TODO 2: Iniciar el bucle principal del juego (game loop)
+        while (jugando) {
 
-                // TODO 3: Leer el comando del usuario por teclado
-                System.out.print("\n> ");
-                //String comando = ...;
+            // TODO 3: Leer el comando del usuario por teclado
+            System.out.print("\n> ");
+            //String comando = ...;
 
-                String comando = scanner.nextLine();
+            String comando = scanner.nextLine();
 
             /*
             TODO 4: Crear un 'switch' o una estructura 'if-else if'
@@ -122,44 +123,59 @@ public class BaseDeProyecto {
              "ir derecha", "ir izquierda", "coger [objeto]" y "salir".
              */
 
-                switch (comando) {
-                    case "ayuda" -> {
-                        System.out.println("Los comandos ejecutables son ");
-                        System.out.println("\"mirar\", \"inventario\", \"avanzar\"");
-                        System.out.println("\"retroceder\", \"coger [objeto]\" ");
-                    }
-                    case "mirar" -> {
-                    }
-                    case "inventario" -> {
-                    }
-                    case "avanzar" -> {
-                        if (habitacionActual < habitaciones.length - 1) {
-                            habitacionActual++;
-                        }
+            switch (comando) {
+                case "ayuda" -> {
+                    System.out.println("Los comandos ejecutables son ");
+                    System.out.println("\"mirar\", \"inventario\", \"avanzar\"");
+                    System.out.println("\"retroceder\", \"coger [objeto]\", \"salir\" ");
+                }
+                case "mirar" -> {
 
-                    }
-                    case "retroceder" -> {
-                        if (habitacionActual > 0) {
-                            habitacionActual--;
-                        }
+                    System.out.println(habitaciones[habitacionActual]);
 
-                    }
-                    case "coger" -> {
-                    }
-                    case "salir" -> {
-                        jugando = false;
-                    }
-                    default -> {
-                        System.out.println("Esa opcion no es valida mira los opciones validas con ayuda");
+                }
+                case "inventario" -> {
+                    almacenarInventario("llave");
+                    almacenarInventario("tesoro");
+                }
+                case "avanzar" -> {
+                    if (habitacionActual < habitaciones.length - 1) {
+                        habitacionActual++;
+                        System.out.println("Avanzas a la siguiente habitacion");
+                    } else {
+                        System.out.println("No se puede avanzar");
                     }
 
+                }
+                case "retroceder" -> {
+                    if (habitacionActual > 0) {
+                        habitacionActual--;
+                        System.out.println("Retrocedes a la habitación anterior.");
+                    } else {
+                        System.out.println("No se puede retroceder");
+                    }
+
+                }
+                case "coger" -> {
+                    System.out.println("¿Qué objeto quieres coger?");
+                    String objetoACoger = scanner.nextLine();
+                    cogerObjetos(objetoACoger);
+                    //cogerObjetos("tesoro");
+                }
+                case "salir" -> {
+                    jugando = false;
+                }
+                default -> {
+                    System.out.println("Esa opcion no es valida mira los opciones validas con ayuda");
                 }
 
             }
 
-            System.out.println("¡Gracias por jugar!");
-            scanner.close();
         }
+
+        System.out.println("¡Gracias por jugar!");
+        scanner.close();
+    }
 
     /*
     (Opcional - Buenas Prácticas)
@@ -170,5 +186,5 @@ public class BaseDeProyecto {
     */
 
 
-    }
+}
 
